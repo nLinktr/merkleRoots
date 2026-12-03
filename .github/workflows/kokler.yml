@@ -1,0 +1,36 @@
+name: Günlük kökler
+
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 06:30 TR; kökler gece yarısından sonra saatlik işte mühürlenir
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kokler
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: OpenTimestamps istemcisi
+        run: pip install --quiet opentimestamps-client==0.7.2
+      - name: Kökleri çek ve denetle
+        id: cek
+        run: python scripts/cek.py
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A roots alarms 2>/dev/null || true
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "kökler: $(date -u +%Y-%m-%d)"
+          git push -q
