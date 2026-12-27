@@ -1,0 +1,11 @@
+{
+  "day": "2026-12-26",
+  "count": 1,
+  "first_seq": 66,
+  "last_seq": 66,
+  "last_hash": "f0cc82f82240edc4959f0f28d3d50252c8f6596cff63597d4d798eb96a411394",
+  "merkle_root": "f0cc82f82240edc4959f0f28d3d50252c8f6596cff63597d4d798eb96a411394",
+  "kr_minted": 3,
+  "kr_spent": 0,
+  "anchor_digest": "dcda844ae7e7a7f446ae42e61adc2d3b4282a6ef9de587d7042169e225a7d013"
+}
